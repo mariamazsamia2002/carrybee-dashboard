@@ -156,4 +156,4 @@ st.dataframe(display_cc.sort_values("Date", ascending=False).head(50),
 if len(city_changes) > 50:
     st.caption(f"Showing 50 of {len(city_changes)} city change records")
 
-st.markdown('<div class="footer-bar">CarryBee Express Ltd. — City Change Analysis · Student ID: 65696</div>', unsafe_allow_html=True)
+st.markdown('<div class="footer-bar">CarryBee Express Ltd. — City Change Analysis · Daffodil International University<br>Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)</div>', unsafe_allow_html=True)

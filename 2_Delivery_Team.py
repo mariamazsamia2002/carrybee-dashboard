@@ -167,4 +167,4 @@ display_all.columns = ["Name","Area","Tenure (days)","Total","Delivered",
 st.dataframe(display_all.sort_values("Total", ascending=False),
              use_container_width=True, hide_index=True)
 
-st.markdown('<div class="footer-bar">CarryBee Express Ltd. — Delivery Team Analysis · Student ID: 65696</div>', unsafe_allow_html=True)
+st.markdown('<div class="footer-bar">CarryBee Express Ltd. — Delivery Team Analysis · Daffodil International University<br>Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)</div>', unsafe_allow_html=True)

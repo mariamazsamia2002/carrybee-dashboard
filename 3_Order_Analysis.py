@@ -150,4 +150,4 @@ if len(breached):
 else:
     st.info("No SLA breaches in the selected range.")
 
-st.markdown('<div class="footer-bar">CarryBee Express Ltd. — Order Analysis · Student ID: 65696</div>', unsafe_allow_html=True)
+st.markdown('<div class="footer-bar">CarryBee Express Ltd. — Order Analysis · Daffodil International University<br>Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)</div>', unsafe_allow_html=True)

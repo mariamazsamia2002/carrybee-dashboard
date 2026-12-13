@@ -249,6 +249,7 @@ st.markdown('</div>', unsafe_allow_html=True)
 st.markdown("""
 <div class="footer-bar">
     <strong>CarryBee Express Ltd.</strong> — Data Analyst Technical Assessment<br>
-    Built with Streamlit · Plotly · PostgreSQL &nbsp;|&nbsp; Student ID: 65696
+    Daffodil International University<br>
+    Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)
 </div>
 """, unsafe_allow_html=True)

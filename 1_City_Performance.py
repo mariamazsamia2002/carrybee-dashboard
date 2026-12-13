@@ -147,4 +147,4 @@ display_df.columns = ["City","Total","Delivered","Returned","Lost",
 display_df["Avg Aging (hrs)"] = display_df["Avg Aging (hrs)"].round(1)
 st.dataframe(display_df, use_container_width=True, hide_index=True)
 
-st.markdown('<div class="footer-bar">CarryBee Express Ltd. — City Performance Analysis · Student ID: 65696</div>', unsafe_allow_html=True)
+st.markdown('<div class="footer-bar">CarryBee Express Ltd. — City Performance Analysis · Daffodil International University<br>Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)</div>', unsafe_allow_html=True)

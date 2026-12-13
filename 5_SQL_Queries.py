@@ -253,4 +253,4 @@ if len(cc_merged) > 30:
 st.caption("Filter: description ILIKE '%city changed%' in order_logs.")
 st.markdown('</div>', unsafe_allow_html=True)
 
-st.markdown('<div class="footer-bar">CarryBee Express Ltd. — SQL Assessment (PostgreSQL) · Student ID: 65696</div>', unsafe_allow_html=True)
+st.markdown('<div class="footer-bar">CarryBee Express Ltd. — SQL Assessment (PostgreSQL) · Daffodil International University<br>Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)</div>', unsafe_allow_html=True)
