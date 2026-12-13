@@ -3,12 +3,15 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from db import load_all, apply_filters
-from styles import COMMON_CSS, PLOTLY_LAYOUT, COLORS
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS
 
 st.set_page_config(page_title="City Performance — CarryBee", page_icon="🏙️", layout="wide")
-st.markdown(COMMON_CSS, unsafe_allow_html=True)
+theme = init_theme()
 
 orders, order_logs, customers, delivery_men = load_all()
+
+PL = get_plotly_layout()
+GC = get_grid_color()
 
 # ── Sidebar ──────────────────────────────────────────────────
 st.sidebar.markdown("##### 🔍 Filters")
@@ -84,8 +87,8 @@ with c1:
                  color_discrete_sequence=["#e8590c"], text="total")
     fig.update_traces(textposition="outside")
     fig.update_layout(height=380, margin=dict(t=20, b=50, l=40, r=10),
-                      xaxis_title="", yaxis_title="Total Orders", **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_title="", yaxis_title="Total Orders", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -97,8 +100,8 @@ with c2:
         fig.add_trace(go.Bar(x=city_summary["delivery_city"], y=city_summary[status],
                              name=status.title(), marker_color=color))
     fig.update_layout(barmode="group", height=380, margin=dict(t=20, b=50, l=40, r=10),
-                      legend=dict(orientation="h", y=1.06), yaxis_title="Orders", **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      legend=dict(orientation="h", y=1.06), yaxis_title="Orders", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -115,8 +118,8 @@ with c3:
                  text=aging_sorted["avg_aging"].round(1))
     fig.update_traces(textposition="outside")
     fig.update_layout(height=400, margin=dict(t=20, b=30, l=100, r=40),
-                      xaxis_title="Avg Hours", yaxis_title="", **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_title="Avg Hours", yaxis_title="", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -130,8 +133,8 @@ with c4:
                  text=breach_sorted["breach_rate"].apply(lambda x: f"{x:.1f}%"))
     fig.update_traces(textposition="outside", marker_color=colors)
     fig.update_layout(height=400, margin=dict(t=20, b=30, l=100, r=40),
-                      xaxis_title="Breach Rate %", yaxis_title="", **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_title="Breach Rate %", yaxis_title="", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 

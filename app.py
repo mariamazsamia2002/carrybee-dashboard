@@ -10,91 +10,13 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ── Force light theme + professional styling ─────────────────
-st.markdown("""
-<style>
-    /* Force light background everywhere */
-    .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"],
-    section[data-testid="stSidebar"], [data-testid="stSidebarContent"] {
-        background-color: #fafafa !important; color: #212529 !important;
-    }
-    section[data-testid="stSidebar"] { background: #fff4e6 !important; }
-    [data-testid="stSidebarContent"] { background: #fff4e6 !important; }
-
-    .block-container { padding-top: 1rem; max-width: 1200px; }
-
-    /* Hero banner */
-    .hero-banner {
-        background: linear-gradient(135deg, #e8590c 0%, #d9480f 50%, #c92a2a 100%);
-        border-radius: 14px; padding: 28px 36px; margin-bottom: 24px;
-        color: white; display: flex; align-items: center; gap: 20px;
-    }
-    .hero-banner h1 { margin: 0; font-size: 2rem; font-weight: 700; color: white; }
-    .hero-banner p { margin: 4px 0 0; font-size: 1rem; opacity: 0.9; color: #ffe8cc; }
-    .hero-icon { font-size: 3rem; }
-
-    /* Metric cards */
-    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
-    .kpi-card {
-        background: white; border-radius: 12px; padding: 18px 20px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-left: 4px solid #e8590c;
-        transition: transform 0.15s;
-    }
-    .kpi-card:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
-    .kpi-card.green { border-left-color: #2b9348; }
-    .kpi-card.red { border-left-color: #d00000; }
-    .kpi-card.blue { border-left-color: #1971c2; }
-    .kpi-label { font-size: 0.78rem; color: #868e96; text-transform: uppercase;
-                 letter-spacing: 0.5px; margin-bottom: 4px; }
-    .kpi-value { font-size: 1.7rem; font-weight: 700; color: #212529; }
-    .kpi-sub { font-size: 0.8rem; color: #868e96; margin-top: 2px; }
-
-    /* Section headers */
-    .section-header {
-        display: flex; align-items: center; gap: 10px;
-        margin: 28px 0 14px; padding-bottom: 8px;
-        border-bottom: 2px solid #ffe8cc;
-    }
-    .section-header h3 { margin: 0; color: #212529; font-weight: 600; }
-
-    /* Chart containers */
-    .chart-container {
-        background: white; border-radius: 12px; padding: 20px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 16px;
-    }
-
-    /* Footer */
-    .footer-bar {
-        background: linear-gradient(135deg, #e8590c, #d9480f);
-        border-radius: 10px; padding: 16px 24px; margin-top: 30px;
-        text-align: center; color: white; font-size: 0.85rem;
-    }
-
-    /* Fix Streamlit defaults for light mode */
-    .stMarkdown, .stCaption, p, span, label, .stTextInput label,
-    [data-testid="stMetricLabel"], [data-testid="stMetricValue"] {
-        color: #212529 !important;
-    }
-    .stSelectbox label, .stMultiSelect label, .stDateInput label { color: #495057 !important; }
-
-    /* Responsive */
-    @media (max-width: 768px) { .kpi-row { grid-template-columns: repeat(2, 1fr); } }
-</style>
-""", unsafe_allow_html=True)
-
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS
 from db import load_all, apply_filters
 
+theme = init_theme()
 orders, order_logs, customers, delivery_men = load_all()
 
-# ── Sidebar ──────────────────────────────────────────────────
-st.sidebar.markdown("""
-<div style="text-align:center; padding:10px 0 6px;">
-    <span style="font-size:2.5rem;">📦</span>
-    <h2 style="margin:4px 0 0; color:#e8590c;">CarryBee Express</h2>
-    <p style="margin:0; color:#868e96; font-size:0.85rem;">Logistics Analytics Hub</p>
-</div>
-""", unsafe_allow_html=True)
-st.sidebar.divider()
+# ── Sidebar filters ─────────────────────────────────────────
 st.sidebar.markdown("##### 🔍 Filters")
 
 min_date = orders["date"].min()
@@ -113,8 +35,9 @@ if st.sidebar.button("🔄 Reset filters", use_container_width=True):
 
 st.sidebar.divider()
 st.sidebar.markdown(f"""
-<div style="background:white; border-radius:10px; padding:12px 16px; font-size:0.82rem; color:#495057;">
-    <strong>📊 Dataset Summary</strong><br>
+<div style="background:{theme['card_bg']}; border-radius:10px; padding:12px 16px;
+            font-size:0.82rem; color:{theme['text_muted']};">
+    <strong style="color:{theme['text']};">📊 Dataset Summary</strong><br>
     📅 {min_date} → {max_date}<br>
     📦 {len(orders):,} orders<br>
     🚴 {len(delivery_men)} delivery riders<br>
@@ -205,7 +128,8 @@ st.markdown(f"""
 """, unsafe_allow_html=True)
 
 # ── Charts ───────────────────────────────────────────────────
-COLORS = {"Delivery": "#2b9348", "Return": "#e8590c", "Lost": "#d00000"}
+PL = get_plotly_layout()
+GC = get_grid_color()
 
 st.markdown('<div class="section-header"><h3>📈 Performance Analytics</h3></div>', unsafe_allow_html=True)
 
@@ -220,9 +144,7 @@ with col1:
                  color="Status", color_discrete_map=COLORS, hole=0.55)
     fig.update_traces(textinfo="percent+value", textposition="inside", textfont_size=14)
     fig.update_layout(margin=dict(t=20, b=20, l=10, r=10), height=370,
-                      legend=dict(orientation="h", y=-0.1),
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      font=dict(color="#212529"))
+                      legend=dict(orientation="h", y=-0.1), **PL)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -232,10 +154,8 @@ with col2:
     daily = filt.groupby("date").size().reset_index(name="Orders")
     fig = px.area(daily, x="date", y="Orders", color_discrete_sequence=["#e8590c"])
     fig.update_layout(margin=dict(t=20, b=30, l=40, r=10), height=370,
-                      xaxis_title="", yaxis_title="Orders", hovermode="x unified",
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      font=dict(color="#212529"))
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_title="", yaxis_title="Orders", hovermode="x unified", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -254,8 +174,7 @@ with col3:
                  color="Status", color_discrete_map={"Within SLA":"#2b9348","Breached":"#d00000"})
     fig.update_traces(textinfo="percent+value", textfont_size=14)
     fig.update_layout(margin=dict(t=20, b=20, l=10, r=10), height=350,
-                      legend=dict(orientation="h", y=-0.15),
-                      paper_bgcolor="rgba(0,0,0,0)", font=dict(color="#212529"))
+                      legend=dict(orientation="h", y=-0.15), **PL)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -275,10 +194,8 @@ with col4:
                          name="Breached", marker_color="#d00000", orientation="h"))
     fig.update_layout(barmode="stack", height=350,
                       margin=dict(t=20, b=30, l=100, r=10),
-                      legend=dict(orientation="h", y=1.08), xaxis_title="Orders",
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      font=dict(color="#212529"))
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      legend=dict(orientation="h", y=1.08), xaxis_title="Orders", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -298,10 +215,8 @@ for status, color in COLORS.items():
 fig.update_layout(barmode="stack", height=400,
                   margin=dict(t=20, b=50, l=40, r=10),
                   legend=dict(orientation="h", y=1.06),
-                  yaxis_title="Orders", xaxis_title="",
-                  paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                  font=dict(color="#212529"))
-fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                  yaxis_title="Orders", xaxis_title="", **PL)
+fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
 st.plotly_chart(fig, use_container_width=True)
 st.markdown('</div>', unsafe_allow_html=True)
 
@@ -325,10 +240,8 @@ fig = px.bar(top10, x="name", y="total", color="success_rate",
 fig.update_traces(textposition="outside")
 fig.update_layout(margin=dict(t=20, b=60, l=40, r=10), height=380,
                   xaxis_title="", yaxis_title="Total Orders",
-                  coloraxis_colorbar_title="Success %", xaxis_tickangle=-35,
-                  paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                  font=dict(color="#212529"))
-fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                  coloraxis_colorbar_title="Success %", xaxis_tickangle=-35, **PL)
+fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
 st.plotly_chart(fig, use_container_width=True)
 st.markdown('</div>', unsafe_allow_html=True)
 

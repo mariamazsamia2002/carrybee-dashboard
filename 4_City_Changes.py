@@ -2,12 +2,15 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from db import load_all
-from styles import COMMON_CSS, PLOTLY_LAYOUT, COLORS
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS
 
 st.set_page_config(page_title="City Changes — CarryBee", page_icon="🔄", layout="wide")
-st.markdown(COMMON_CSS, unsafe_allow_html=True)
+theme = init_theme()
 
 orders, order_logs, customers, delivery_men = load_all()
+
+PL = get_plotly_layout()
+GC = get_grid_color()
 
 # ── Hero ─────────────────────────────────────────────────────
 st.markdown("""
@@ -84,8 +87,8 @@ with c1:
                  color_discrete_sequence=["#e8590c"], text="count")
     fig.update_traces(textposition="outside")
     fig.update_layout(height=420, margin=dict(t=20, b=30, l=160, r=40),
-                      xaxis_title="Occurrences", yaxis_title="", **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_title="Occurrences", yaxis_title="", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -96,8 +99,8 @@ with c2:
     fig = px.area(daily, x="change_date", y="count",
                   color_discrete_sequence=["#f76707"])
     fig.update_layout(height=420, margin=dict(t=20, b=50, l=40, r=10),
-                      xaxis_title="", yaxis_title="Changes", **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_title="", yaxis_title="Changes", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -115,7 +118,7 @@ with c3:
                  "Pending":"#868e96","Cancelled":"#495057"}
     fig = px.pie(outcome, values="count", names="status",
                  color="status", color_discrete_map=color_map, hole=0.4)
-    fig.update_layout(height=400, margin=dict(t=20, b=30, l=10, r=10), **PLOTLY_LAYOUT)
+    fig.update_layout(height=400, margin=dict(t=20, b=30, l=10, r=10), **PL)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -129,8 +132,8 @@ with c4:
                  color_discrete_sequence=["#d00000"], text="customers")
     fig.update_traces(textposition="outside")
     fig.update_layout(height=400, margin=dict(t=20, b=30, l=100, r=40),
-                      xaxis_title="# Mismatched Customers", yaxis_title="", **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_title="# Mismatched Customers", yaxis_title="", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 

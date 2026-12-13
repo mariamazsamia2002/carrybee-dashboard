@@ -1,10 +1,10 @@
 import streamlit as st
 import pandas as pd
 from db import load_all
-from styles import COMMON_CSS, PLOTLY_LAYOUT, COLORS
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS
 
 st.set_page_config(page_title="SQL Assessment — CarryBee", page_icon="🗃️", layout="wide")
-st.markdown(COMMON_CSS, unsafe_allow_html=True)
+theme = init_theme()
 
 orders, order_logs, customers, delivery_men = load_all()
 

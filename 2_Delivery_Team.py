@@ -3,12 +3,15 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from db import load_all, apply_filters
-from styles import COMMON_CSS, PLOTLY_LAYOUT, COLORS
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS
 
 st.set_page_config(page_title="Delivery Team — CarryBee", page_icon="🚴", layout="wide")
-st.markdown(COMMON_CSS, unsafe_allow_html=True)
+theme = init_theme()
 
 orders, order_logs, customers, delivery_men = load_all()
+
+PL = get_plotly_layout()
+GC = get_grid_color()
 
 # ── Sidebar ──────────────────────────────────────────────────
 st.sidebar.markdown("##### 🔍 Filters")
@@ -91,8 +94,8 @@ with c1:
     fig.update_traces(textposition="outside", marker_color=colors)
     fig.update_layout(height=420, margin=dict(t=20, b=80, l=40, r=10),
                       xaxis_title="", yaxis_title="Success Rate %",
-                      xaxis_tickangle=-45, **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_tickangle=-45, **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -104,8 +107,8 @@ with c2:
     fig.add_vline(x=20, line_dash="dash", line_color="#d00000",
                   annotation_text="20% threshold", annotation_position="top right")
     fig.update_layout(height=420, margin=dict(t=20, b=50, l=40, r=10),
-                      xaxis_title="Return Ratio %", yaxis_title="# Riders", **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_title="Return Ratio %", yaxis_title="# Riders", **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -123,8 +126,8 @@ with c3:
                      labels={"tenure_days":"Tenure (days)","return_ratio":"Return Ratio %"})
     fig.add_hline(y=20, line_dash="dash", line_color="#d00000", opacity=0.5)
     fig.add_vline(x=30, line_dash="dash", line_color="#868e96", opacity=0.5)
-    fig.update_layout(height=420, margin=dict(t=20, b=50, l=40, r=10), **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+    fig.update_layout(height=420, margin=dict(t=20, b=50, l=40, r=10), **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -138,8 +141,8 @@ with c4:
     fig.update_traces(textposition="outside")
     fig.update_layout(height=420, margin=dict(t=20, b=80, l=40, r=10),
                       xaxis_title="", yaxis_title="# Riders",
-                      xaxis_tickangle=-45, **PLOTLY_LAYOUT)
-    fig.update_xaxes(gridcolor="#e9ecef"); fig.update_yaxes(gridcolor="#e9ecef")
+                      xaxis_tickangle=-45, **PL)
+    fig.update_xaxes(gridcolor=GC); fig.update_yaxes(gridcolor=GC)
     st.plotly_chart(fig, use_container_width=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
