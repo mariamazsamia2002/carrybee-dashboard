@@ -186,7 +186,6 @@ def _build_plotly_layout(p: dict) -> dict:
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(color=p["text"]),
-        legend=dict(font=dict(color=p["text"])),
     )
 
 
