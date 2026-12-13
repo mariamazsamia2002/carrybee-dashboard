@@ -19,6 +19,9 @@ def load_all():
 
     if db_url:
         import sqlalchemy
+        # Force psycopg2 driver (available via psycopg2-binary)
+        if db_url.startswith("postgresql://"):
+            db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
         engine = sqlalchemy.create_engine(db_url)
         orders = pd.read_sql("SELECT * FROM orders", engine)
         order_logs = pd.read_sql("SELECT * FROM order_logs", engine)
