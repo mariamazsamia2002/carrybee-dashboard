@@ -1,12 +1,10 @@
 import streamlit as st
 import pandas as pd
 
-st.set_page_config(page_title="CarryBee — Data Quality", page_icon="📦", layout="wide")
-
-from styles import init_theme, get_plotly_layout, get_grid_color, COLORS, sidebar_footer
+from styles import get_theme, get_plotly_layout, get_grid_color, COLORS
 from db import load_all
 
-theme = init_theme()
+theme = get_theme()
 orders, order_logs, customers, delivery_men = load_all()
 
 # ── Hero ─────────────────────────────────────────────────────
@@ -193,4 +191,3 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-sidebar_footer(theme)
