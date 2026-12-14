@@ -21,13 +21,13 @@ _DARK = dict(
 
 # ── Page definitions for custom nav ─────────────────────────
 _PAGES = [
-    ("app.py",                       "Overview",         ":material/dashboard:"),
-    ("pages/1_City_Performance.py",  "City Performance", ":material/location_city:"),
-    ("pages/2_Delivery_Team.py",     "Delivery Team",    ":material/group:"),
-    ("pages/3_Order_Analysis.py",    "Order Analysis",   ":material/analytics:"),
-    ("pages/4_City_Changes.py",      "City Changes",     ":material/swap_horiz:"),
-    ("pages/5_SQL_Queries.py",       "SQL Queries",      ":material/terminal:"),
-    ("pages/6_Data_Quality.py",      "Data Quality",     ":material/verified:"),
+    ("app.py",                       "📊 Overview"),
+    ("pages/1_City_Performance.py",  "🏙️ City Performance"),
+    ("pages/2_Delivery_Team.py",     "🚴 Delivery Team"),
+    ("pages/3_Order_Analysis.py",    "📦 Order Analysis"),
+    ("pages/4_City_Changes.py",      "🔄 City Changes"),
+    ("pages/5_SQL_Queries.py",       "💻 SQL Queries"),
+    ("pages/6_Data_Quality.py",      "✅ Data Quality"),
 ]
 
 
@@ -238,8 +238,8 @@ def init_theme():
     st.sidebar.divider()
 
     # ── Custom page navigation ──
-    for path, label, icon in _PAGES:
-        st.sidebar.page_link(path, label=label, icon=icon)
+    for path, label in _PAGES:
+        st.sidebar.page_link(path, label=label)
 
     st.sidebar.divider()
 
