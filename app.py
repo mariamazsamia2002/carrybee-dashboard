@@ -11,13 +11,13 @@ from styles import init_theme, sidebar_footer
 
 # ── Define all pages using st.Page (modern API) ─────────────
 ALL_PAGES = [
-    st.Page("overview.py",                    title="Overview",         icon="📊", default=True),
-    st.Page("pages/1_City_Performance.py",    title="City Performance", icon="🏙️"),
-    st.Page("pages/2_Delivery_Team.py",       title="Delivery Team",    icon="🚴"),
-    st.Page("pages/3_Order_Analysis.py",      title="Order Analysis",   icon="📦"),
-    st.Page("pages/4_City_Changes.py",        title="City Changes",     icon="🔄"),
-    st.Page("pages/5_SQL_Queries.py",         title="SQL Queries",      icon="💻"),
-    st.Page("pages/6_Data_Quality.py",        title="Data Quality",     icon="✅"),
+    st.Page("overview.py",                    title="📊  Overview",          default=True),
+    st.Page("pages/1_City_Performance.py",    title="🏙️  City Performance"),
+    st.Page("pages/2_Delivery_Team.py",       title="🚴  Delivery Team"),
+    st.Page("pages/3_Order_Analysis.py",      title="📦  Order Analysis"),
+    st.Page("pages/4_City_Changes.py",        title="🔄  City Changes"),
+    st.Page("pages/5_SQL_Queries.py",         title="💻  SQL Queries"),
+    st.Page("pages/6_Data_Quality.py",        title="✅  Data Quality"),
 ]
 
 # Hide default nav — we build our own in init_theme
