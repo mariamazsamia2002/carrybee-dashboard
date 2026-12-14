@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from db import load_all, apply_filters
-from styles import init_theme, get_plotly_layout, get_grid_color, COLORS
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS, sidebar_footer
 
 st.set_page_config(page_title="City Performance — CarryBee", page_icon="🏙️", layout="wide")
 theme = init_theme()
@@ -148,3 +148,5 @@ display_df["Avg Aging (hrs)"] = display_df["Avg Aging (hrs)"].round(1)
 st.dataframe(display_df, use_container_width=True, hide_index=True)
 
 st.markdown('<div class="footer-bar">CarryBee Express Ltd. — City Performance Analysis · Daffodil International University<br>Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)</div>', unsafe_allow_html=True)
+
+sidebar_footer(theme)

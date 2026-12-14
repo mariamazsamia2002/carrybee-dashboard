@@ -3,7 +3,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from db import load_all, apply_filters
-from styles import init_theme, get_plotly_layout, get_grid_color, COLORS
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS, sidebar_footer
 
 st.set_page_config(page_title="Order Analysis — CarryBee", page_icon="📦", layout="wide")
 theme = init_theme()
@@ -151,3 +151,5 @@ else:
     st.info("No SLA breaches in the selected range.")
 
 st.markdown('<div class="footer-bar">CarryBee Express Ltd. — Order Analysis · Daffodil International University<br>Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)</div>', unsafe_allow_html=True)
+
+sidebar_footer(theme)

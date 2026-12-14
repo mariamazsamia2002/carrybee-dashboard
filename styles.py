@@ -19,9 +19,23 @@ _DARK = dict(
     grid_color="#2d3139", code_bg="#1e1e1e", code_fg="#d4d4d4",
 )
 
+# ── Page definitions for custom nav ─────────────────────────
+_PAGES = [
+    ("app.py",                       "Overview",         ":material/dashboard:"),
+    ("pages/1_City_Performance.py",  "City Performance", ":material/location_city:"),
+    ("pages/2_Delivery_Team.py",     "Delivery Team",    ":material/group:"),
+    ("pages/3_Order_Analysis.py",    "Order Analysis",   ":material/analytics:"),
+    ("pages/4_City_Changes.py",      "City Changes",     ":material/swap_horiz:"),
+    ("pages/5_SQL_Queries.py",       "SQL Queries",      ":material/terminal:"),
+    ("pages/6_Data_Quality.py",      "Data Quality",     ":material/verified:"),
+]
+
 
 def _build_css(p: dict) -> str:
     return f"""<style>
+    /* ============ HIDE DEFAULT NAV ============ */
+    [data-testid="stSidebarNav"] {{ display: none !important; }}
+
     /* ============ BACKGROUND & TEXT ============ */
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"],
     .main, .main .block-container,
@@ -100,11 +114,19 @@ def _build_css(p: dict) -> str:
     }}
     span[data-baseweb="tag"] span {{ color: {p['text']} !important; }}
 
-    /* Sidebar button */
-    [data-testid="stSidebar"] .stButton > button {{
-        background-color: #e8590c !important;
-        color: white !important;
-        border: none !important;
+    /* ============ SIDEBAR NAV LINKS ============ */
+    [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {{
+        border-radius: 8px !important;
+        padding: 6px 10px !important;
+        margin-bottom: 2px !important;
+        transition: background 0.15s !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]:hover {{
+        background: {p['hover_bg']} !important;
+    }}
+    [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] p {{
+        font-size: 0.92rem !important;
+        font-weight: 500 !important;
     }}
 
     /* Toggle switch styling */
@@ -198,25 +220,82 @@ def _grid_color() -> str:
 
 def init_theme():
     """Call once at top of every page, AFTER set_page_config.
-    Adds the toggle to the sidebar and injects CSS."""
+    Renders branded sidebar with custom nav, theme toggle, and injects CSS."""
     if "dark_mode" not in st.session_state:
         st.session_state.dark_mode = False
 
+    # ── Branding ──
     st.sidebar.markdown("""
-    <div style="text-align:center; padding:10px 0 6px;">
-        <span style="font-size:2.5rem;">📦</span>
-        <h2 style="margin:4px 0 0; color:#e8590c;">CarryBee Express</h2>
-        <p style="margin:0; font-size:0.85rem; opacity:0.65;">Logistics Analytics Hub</p>
+    <div style="text-align:center; padding:14px 0 4px;">
+        <span style="font-size:2.8rem;">📦</span>
+        <h2 style="margin:4px 0 0; color:#e8590c; font-weight:800; letter-spacing:-0.5px;">
+            CarryBee
+        </h2>
+        <p style="margin:0; font-size:0.72rem; letter-spacing:3px; text-transform:uppercase;
+                  opacity:0.6; font-weight:600;">Express Analytics</p>
     </div>
     """, unsafe_allow_html=True)
     st.sidebar.divider()
 
-    dark = st.sidebar.toggle("🌙 Dark mode", value=st.session_state.dark_mode, key="dark_toggle")
-    st.session_state.dark_mode = dark
+    # ── Custom page navigation ──
+    for path, label, icon in _PAGES:
+        st.sidebar.page_link(path, label=label, icon=icon)
 
-    p = _DARK if dark else _LIGHT
+    st.sidebar.divider()
+
+    # ── Theme toggle — two buttons ──
+    tc1, tc2 = st.sidebar.columns(2)
+    with tc1:
+        if st.button("☀️ Light", use_container_width=True,
+                      type="primary" if not st.session_state.dark_mode else "secondary",
+                      key="btn_light"):
+            st.session_state.dark_mode = False
+            st.rerun()
+    with tc2:
+        if st.button("🌙 Dark", use_container_width=True,
+                      type="primary" if st.session_state.dark_mode else "secondary",
+                      key="btn_dark"):
+            st.session_state.dark_mode = True
+            st.rerun()
+
+    # ── Refresh data ──
+    if st.sidebar.button("🔄 Refresh data", use_container_width=True, key="btn_refresh"):
+        st.cache_data.clear()
+        st.rerun()
+
+    st.sidebar.divider()
+
+    p = _DARK if st.session_state.dark_mode else _LIGHT
     st.markdown(_build_css(p), unsafe_allow_html=True)
     return p
+
+
+def sidebar_footer(theme: dict):
+    """Call at end of each page (after page-specific sidebar items).
+    Renders connection status badge at the bottom of the sidebar."""
+    from db import get_connection_info
+    info = get_connection_info()
+    if info["connected"]:
+        badge_bg = "#2b9348"
+        badge_icon = "🟢"
+        badge_text = "Connected"
+        detail = f"{info['db_name']} &middot; PostgreSQL"
+    else:
+        badge_bg = "#868e96"
+        badge_icon = "🟡"
+        badge_text = "Local Mode"
+        detail = "Using bundled Excel files"
+
+    st.sidebar.markdown(f"""
+    <div style="background:{theme['card_bg']}; border-radius:10px; padding:12px 14px;
+                border:1px solid {theme['input_border']}; margin-top:8px;">
+        <div style="display:flex; align-items:center; gap:6px; margin-bottom:4px;">
+            <span style="font-size:0.7rem;">{badge_icon}</span>
+            <span style="font-size:0.78rem; font-weight:700; color:{badge_bg};">{badge_text}</span>
+        </div>
+        <div style="font-size:0.72rem; color:{theme['text_muted']};">{detail}</div>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 def get_plotly_layout():

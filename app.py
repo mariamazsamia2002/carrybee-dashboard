@@ -10,7 +10,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-from styles import init_theme, get_plotly_layout, get_grid_color, COLORS
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS, sidebar_footer
 from db import load_all, apply_filters
 
 theme = init_theme()
@@ -253,3 +253,5 @@ st.markdown("""
     Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)
 </div>
 """, unsafe_allow_html=True)
+
+sidebar_footer(theme)

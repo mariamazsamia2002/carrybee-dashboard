@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 from db import load_all
-from styles import init_theme, get_plotly_layout, get_grid_color, COLORS
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS, sidebar_footer
 
 st.set_page_config(page_title="City Changes — CarryBee", page_icon="🔄", layout="wide")
 theme = init_theme()
@@ -157,3 +157,5 @@ if len(city_changes) > 50:
     st.caption(f"Showing 50 of {len(city_changes)} city change records")
 
 st.markdown('<div class="footer-bar">CarryBee Express Ltd. — City Change Analysis · Daffodil International University<br>Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)</div>', unsafe_allow_html=True)
+
+sidebar_footer(theme)

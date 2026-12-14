@@ -67,3 +67,29 @@ def apply_filters(orders, cities, statuses, date_range):
     if date_range and len(date_range) == 2:
         df = df[(df["date"] >= date_range[0]) & (df["date"] <= date_range[1])]
     return df
+
+
+@st.cache_data(ttl=600)
+def get_connection_info():
+    """Return connection status info for the sidebar badge."""
+    db_url = os.getenv("DATABASE_URL")
+    if not db_url:
+        try:
+            db_url = st.secrets.get("DATABASE_URL", None)
+        except Exception:
+            db_url = None
+
+    if not db_url:
+        return {"connected": False, "db_name": None, "version": None}
+
+    try:
+        import sqlalchemy
+        if db_url.startswith("postgresql://"):
+            db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
+        engine = sqlalchemy.create_engine(db_url)
+        with engine.connect() as conn:
+            db_name = conn.execute(sqlalchemy.text("SELECT current_database()")).scalar()
+        engine.dispose()
+        return {"connected": True, "db_name": db_name, "version": "PostgreSQL"}
+    except Exception:
+        return {"connected": False, "db_name": None, "version": None}
