@@ -19,22 +19,29 @@ _DARK = dict(
     grid_color="#2d3139", code_bg="#1e1e1e", code_fg="#d4d4d4",
 )
 
-# ── Page definitions for custom nav ─────────────────────────
-_PAGES = [
-    ("app.py",                           "📊 Overview"),
-    ("pages/1_City_Performance.py",      "🏙️ City Performance"),
-    ("pages/2_Delivery_Team.py",         "🚴 Delivery Team"),
-    ("pages/3_Order_Analysis.py",        "📦 Order Analysis"),
-    ("pages/4_City_Changes.py",          "🔄 City Changes"),
-    ("pages/5_SQL_Queries.py",           "💻 SQL Queries"),
-    ("pages/6_Data_Quality.py",          "✅ Data Quality"),
-]
-
-
 def _build_css(p: dict) -> str:
     return f"""<style>
-    /* ============ HIDE DEFAULT NAV ============ */
-    [data-testid="stSidebarNav"] {{ display: none !important; }}
+    /* ============ STYLE DEFAULT NAV ============ */
+    [data-testid="stSidebarNav"] {{
+        padding-top: 0 !important;
+    }}
+    [data-testid="stSidebarNav"] a {{
+        border-radius: 8px !important;
+        padding: 6px 10px !important;
+        margin-bottom: 2px !important;
+        font-size: 0.92rem !important;
+        font-weight: 500 !important;
+        color: {p['text']} !important;
+        transition: background 0.15s !important;
+    }}
+    [data-testid="stSidebarNav"] a:hover {{
+        background: {p['hover_bg']} !important;
+    }}
+    [data-testid="stSidebarNav"] a[aria-current="page"] {{
+        background: {p['hover_bg']} !important;
+        font-weight: 600 !important;
+        border-left: 3px solid #e8590c !important;
+    }}
 
     /* ============ BACKGROUND & TEXT ============ */
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"],
@@ -113,21 +120,6 @@ def _build_css(p: dict) -> str:
         color: {p['text']} !important;
     }}
     span[data-baseweb="tag"] span {{ color: {p['text']} !important; }}
-
-    /* ============ SIDEBAR NAV LINKS ============ */
-    [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {{
-        border-radius: 8px !important;
-        padding: 6px 10px !important;
-        margin-bottom: 2px !important;
-        transition: background 0.15s !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]:hover {{
-        background: {p['hover_bg']} !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] p {{
-        font-size: 0.92rem !important;
-        font-weight: 500 !important;
-    }}
 
     /* Toggle switch styling */
     [data-testid="stSidebar"] .stToggle label span {{
@@ -239,11 +231,7 @@ def init_theme():
     """, unsafe_allow_html=True)
     st.sidebar.divider()
 
-    # ── Custom page navigation ──
-    for page_path, label in _PAGES:
-        st.sidebar.page_link(page_path, label=label)
-
-    st.sidebar.divider()
+    # (default Streamlit nav renders here automatically)
 
     # ── Theme toggle — two buttons ──
     tc1, tc2 = st.sidebar.columns(2)
