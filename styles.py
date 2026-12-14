@@ -22,9 +22,6 @@ _DARK = dict(
 
 def _build_css(p: dict) -> str:
     return f"""<style>
-    /* ============ HIDE DEFAULT NAV ============ */
-    [data-testid="stSidebarNav"] {{ display: none !important; }}
-
     /* ============ BACKGROUND & TEXT ============ */
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"],
     .main, .main .block-container,
@@ -103,25 +100,12 @@ def _build_css(p: dict) -> str:
     }}
     span[data-baseweb="tag"] span {{ color: {p['text']} !important; }}
 
-    /* ============ SIDEBAR PAGE LINKS ============ */
-    [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"] {{
-        background: transparent !important;
-        border: none !important;
+    /* Sidebar nav links styling */
+    [data-testid="stSidebarNav"] a {{
         color: {p['text']} !important;
-        text-align: left !important;
-        padding: 8px 12px !important;
-        border-radius: 8px !important;
-        font-size: 0.92rem !important;
-        font-weight: 500 !important;
-        transition: background 0.15s !important;
     }}
-    [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"]:hover {{
+    [data-testid="stSidebarNav"] a:hover {{
         background: {p['hover_bg']} !important;
-    }}
-    [data-testid="stSidebar"] [data-testid="stPageLink-NavLink"][aria-current="page"] {{
-        background: {p['hover_bg']} !important;
-        font-weight: 700 !important;
-        border-left: 3px solid #e8590c !important;
     }}
 
     /* Toggle switch styling */
@@ -213,21 +197,9 @@ def _grid_color() -> str:
 
 # ── Public API ──────────────────────────────────────────────
 
-def get_theme() -> dict:
-    """Return current palette dict based on theme state."""
-    return _DARK if st.session_state.get("dark_mode", False) else _LIGHT
-
-
-def init_theme(pages=None):
-    """Call once in app.py.  Renders branded sidebar with nav links,
-    theme toggle, refresh button, and injects CSS.
-
-    Parameters
-    ----------
-    pages : list[st.Page] | None
-        Page objects registered with st.navigation — used to build
-        sidebar navigation via st.page_link (reliable on Cloud).
-    """
+def init_theme():
+    """Call once at the top of every page.  Renders branded sidebar
+    with theme toggle, refresh button, and injects CSS."""
     if "dark_mode" not in st.session_state:
         st.session_state.dark_mode = False
 
@@ -244,13 +216,6 @@ def init_theme(pages=None):
                   opacity:0.6; font-weight:600;">Express Analytics</p>
     </div>
     """, unsafe_allow_html=True)
-    st.sidebar.divider()
-
-    # ── Page navigation via st.page_link (works with st.navigation) ──
-    if pages:
-        for page in pages:
-            st.sidebar.page_link(page, use_container_width=True)
-
     st.sidebar.divider()
 
     # ── Theme toggle — two buttons ──
@@ -281,7 +246,7 @@ def init_theme(pages=None):
 
 
 def sidebar_footer(theme: dict):
-    """Call at end of app.py (after pg.run()).
+    """Call at end of every page.
     Renders connection status badge at the bottom of the sidebar."""
     from db import get_connection_info
     info = get_connection_info()
