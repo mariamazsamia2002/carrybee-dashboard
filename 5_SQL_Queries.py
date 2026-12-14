@@ -1,9 +1,10 @@
 import streamlit as st
+st.set_page_config(page_title="SQL Assessment — CarryBee", page_icon="🗃️", layout="wide")
 import pandas as pd
 from db import load_all
-from styles import get_theme, get_plotly_layout, get_grid_color, COLORS
+from styles import init_theme, get_plotly_layout, get_grid_color, COLORS, sidebar_footer
 
-theme = get_theme()
+theme = init_theme()
 
 orders, order_logs, customers, delivery_men = load_all()
 
@@ -254,3 +255,5 @@ st.markdown('</div>', unsafe_allow_html=True)
 
 st.markdown('<div class="footer-bar">CarryBee Express Ltd. — SQL Assessment (PostgreSQL) · Daffodil International University<br>Mariam Az Samia (0242310005101777) · Sarifa Siddika (0242310005101838) · Sabequn Nahar Santa (0242310005101518)</div>', unsafe_allow_html=True)
 
+
+sidebar_footer(theme)
