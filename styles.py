@@ -224,6 +224,8 @@ def init_theme():
     if "dark_mode" not in st.session_state:
         st.session_state.dark_mode = False
 
+    p = _DARK if st.session_state.dark_mode else _LIGHT
+
     # ── Branding ──
     st.sidebar.markdown("""
     <div style="text-align:center; padding:14px 0 4px;">
@@ -276,7 +278,7 @@ def init_theme():
 
     st.sidebar.divider()
 
-    p = _DARK if st.session_state.dark_mode else _LIGHT
+    p = _DARK if st.session_state.dark_mode else _LIGHT  # refresh after toggle
     st.markdown(_build_css(p), unsafe_allow_html=True)
     return p
 
