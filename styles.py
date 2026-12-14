@@ -21,13 +21,13 @@ _DARK = dict(
 
 # ── Page definitions for custom nav ─────────────────────────
 _PAGES = [
-    ("",                       "📊 Overview"),
-    ("City_Performance",       "🏙️ City Performance"),
-    ("Delivery_Team",          "🚴 Delivery Team"),
-    ("Order_Analysis",         "📦 Order Analysis"),
-    ("City_Changes",           "🔄 City Changes"),
-    ("SQL_Queries",            "💻 SQL Queries"),
-    ("Data_Quality",           "✅ Data Quality"),
+    ("app.py",                           "📊 Overview"),
+    ("pages/1_City_Performance.py",      "🏙️ City Performance"),
+    ("pages/2_Delivery_Team.py",         "🚴 Delivery Team"),
+    ("pages/3_Order_Analysis.py",        "📦 Order Analysis"),
+    ("pages/4_City_Changes.py",          "🔄 City Changes"),
+    ("pages/5_SQL_Queries.py",           "💻 SQL Queries"),
+    ("pages/6_Data_Quality.py",          "✅ Data Quality"),
 ]
 
 
@@ -240,19 +240,8 @@ def init_theme():
     st.sidebar.divider()
 
     # ── Custom page navigation ──
-    nav_html = ""
-    for slug, label in _PAGES:
-        href = "/" + slug if slug else "/"
-        nav_html += (
-            f'<a href="{href}" target="_self" '
-            f'style="display:block; padding:8px 12px; margin:2px 0; border-radius:8px; '
-            f'text-decoration:none; color:{p["text"]}; font-size:0.92rem; font-weight:500; '
-            f'transition:background 0.15s;"'
-            f' onmouseover="this.style.background=\'{p["hover_bg"]}\'"'
-            f' onmouseout="this.style.background=\'transparent\'"'
-            f'>{label}</a>'
-        )
-    st.sidebar.markdown(nav_html, unsafe_allow_html=True)
+    for page_path, label in _PAGES:
+        st.sidebar.page_link(page_path, label=label)
 
     st.sidebar.divider()
 
