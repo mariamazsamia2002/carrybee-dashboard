@@ -19,29 +19,22 @@ _DARK = dict(
     grid_color="#2d3139", code_bg="#1e1e1e", code_fg="#d4d4d4",
 )
 
+# ── Page definitions for button nav ────────────────────────
+_PAGES = [
+    ("app.py",                           "📊  Overview"),
+    ("pages/1_City_Performance.py",      "🏙️  City Performance"),
+    ("pages/2_Delivery_Team.py",         "🚴  Delivery Team"),
+    ("pages/3_Order_Analysis.py",        "📦  Order Analysis"),
+    ("pages/4_City_Changes.py",          "🔄  City Changes"),
+    ("pages/5_SQL_Queries.py",           "💻  SQL Queries"),
+    ("pages/6_Data_Quality.py",          "✅  Data Quality"),
+]
+
+
 def _build_css(p: dict) -> str:
     return f"""<style>
-    /* ============ STYLE DEFAULT NAV ============ */
-    [data-testid="stSidebarNav"] {{
-        padding-top: 0 !important;
-    }}
-    [data-testid="stSidebarNav"] a {{
-        border-radius: 8px !important;
-        padding: 6px 10px !important;
-        margin-bottom: 2px !important;
-        font-size: 0.92rem !important;
-        font-weight: 500 !important;
-        color: {p['text']} !important;
-        transition: background 0.15s !important;
-    }}
-    [data-testid="stSidebarNav"] a:hover {{
-        background: {p['hover_bg']} !important;
-    }}
-    [data-testid="stSidebarNav"] a[aria-current="page"] {{
-        background: {p['hover_bg']} !important;
-        font-weight: 600 !important;
-        border-left: 3px solid #e8590c !important;
-    }}
+    /* ============ HIDE DEFAULT NAV ============ */
+    [data-testid="stSidebarNav"] {{ display: none !important; }}
 
     /* ============ BACKGROUND & TEXT ============ */
     .stApp, [data-testid="stAppViewContainer"], [data-testid="stHeader"],
@@ -120,6 +113,23 @@ def _build_css(p: dict) -> str:
         color: {p['text']} !important;
     }}
     span[data-baseweb="tag"] span {{ color: {p['text']} !important; }}
+
+    /* ============ SIDEBAR NAV BUTTONS ============ */
+    [data-testid="stSidebar"] button[kind="secondary"][data-testid="stBaseButton-secondary"] {{
+        background: transparent !important;
+        border: none !important;
+        color: {p['text']} !important;
+        text-align: left !important;
+        padding: 8px 12px !important;
+        border-radius: 8px !important;
+        font-size: 0.92rem !important;
+        font-weight: 500 !important;
+        transition: background 0.15s !important;
+    }}
+    [data-testid="stSidebar"] button[kind="secondary"][data-testid="stBaseButton-secondary"]:hover {{
+        background: {p['hover_bg']} !important;
+        border: none !important;
+    }}
 
     /* Toggle switch styling */
     [data-testid="stSidebar"] .stToggle label span {{
@@ -231,7 +241,12 @@ def init_theme():
     """, unsafe_allow_html=True)
     st.sidebar.divider()
 
-    # (default Streamlit nav renders here automatically)
+    # ── Page navigation via buttons ──
+    for page_path, label in _PAGES:
+        if st.sidebar.button(label, use_container_width=True, key=f"nav_{page_path}"):
+            st.switch_page(page_path)
+
+    st.sidebar.divider()
 
     # ── Theme toggle — two buttons ──
     tc1, tc2 = st.sidebar.columns(2)
